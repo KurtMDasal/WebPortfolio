@@ -1,90 +1,29 @@
-# Cut By Kurt - Video Editor Portfolio
+# kurtdasal.com
 
-A modern, high-end one-page portfolio website for a professional video editor with a dark, cinematic aesthetic featuring neon green and blue accents.
+Static site, no build step. Hosted on Vercel.
 
-## Features
+- `index.html`: page text and sections
+- `work.js`: the list of projects. Edit titles and notes here
+- `site.css`, `site.js`: styling and behaviour
+- `lenis.min.js`: smooth scrolling (Lenis, MIT license)
+- Project form: sends to your inbox through Web3Forms. Paste the access key into `FORM_KEY` at the top of `work.js`. Turnaround text is `TIMES` in `site.js`
+- `assets/video`: full videos, loaded only when someone presses play
+- `assets/preview`: 6-second silent loops
+- `assets/poster`: still image for each video
+- `assets/montage.mp4`: silent loop in the headline and the footer name
 
-- **Dark, Premium Design**: Near-black background with neon green (#A6FF00) and electric blue (#4C5CFF) accents
-- **Fully Responsive**: Optimized for desktop, tablet, and mobile devices
-- **Interactive Portfolio**: Filterable portfolio grid with modal view for project details
-- **Smooth Animations**: Scroll-triggered animations and hover effects
-- **Modern Typography**: Clean, bold Inter font family
-- **Fast Loading**: Lightweight and optimized for performance
+Client reviews and your rating are in `REVIEWS` at the bottom of `work.js`. The job count and success score are in the `promise` section of `index.html`.
 
-## File Structure
+The starter batch price is in the `offer` section of `index.html`, and again in the `batch` lines of `site.js`. Change both.
+
+## Add a project
+
+Replace `new.mp4` and `my-project`, then run these with ffmpeg (sizes are for 9:16; for 16:9 use 854:480, 1200:675):
 
 ```
-Portfolio/
-├── index.html      # Main HTML structure
-├── styles.css      # All styling and responsive design
-├── script.js       # Interactive functionality
-└── README.md       # This file
+ffmpeg -i new.mp4 -c:v libx264 -crf 23 -maxrate 6M -bufsize 12M -pix_fmt yuv420p -c:a aac -b:a 160k -movflags +faststart assets/video/my-project.mp4
+ffmpeg -ss 1 -t 6 -i new.mp4 -an -vf "scale=480:854,fps=30" -c:v libx264 -crf 27 -pix_fmt yuv420p -movflags +faststart assets/preview/my-project.mp4
+ffmpeg -ss 1 -i new.mp4 -frames:v 1 -vf scale=608:1080 assets/poster/my-project.webp
 ```
 
-## Getting Started
-
-1. **Open the website**: Simply open `index.html` in your web browser
-2. **Local Development**: For best results, use a local server:
-   - Python: `python -m http.server 8000`
-   - Node.js: `npx serve`
-   - VS Code: Use the Live Server extension
-
-## Customization
-
-### Colors
-Edit the CSS variables in `styles.css`:
-```css
-:root {
-    --bg-dark: #0B0B0B;
-    --bg-dark-alt: #111111;
-    --accent-green: #A6FF00;
-    --accent-blue: #4C5CFF;
-}
-```
-
-### Portfolio Items
-1. Add new portfolio items in `index.html` within the `.portfolio-grid` section
-2. Update the `portfolioData` object in `script.js` with project details
-3. Set the `data-category` attribute to match filter categories
-
-### Content
-- Update hero section text in `index.html`
-- Modify services, testimonials, and workflow steps
-- Replace placeholder thumbnails with actual video thumbnails or embeds
-
-### Video Embeds
-Replace the video placeholder in the modal with actual video embeds:
-```html
-<iframe src="YOUR_VIDEO_URL" frameborder="0" allowfullscreen></iframe>
-```
-
-## Sections
-
-1. **Hero**: Eye-catching headline with CTAs
-2. **Services**: What you offer (4 service cards)
-3. **Portfolio**: Filterable grid of your work
-4. **Workflow**: Your 4-step process
-5. **Testimonials**: Client feedback
-6. **CTA**: Final call-to-action
-7. **Footer**: Contact links and branding
-
-## Browser Support
-
-- Chrome (latest)
-- Firefox (latest)
-- Safari (latest)
-- Edge (latest)
-
-## Performance
-
-- Optimized CSS with minimal animations
-- Efficient JavaScript with event delegation
-- No external dependencies (except Google Fonts)
-
-## License
-
-Free to use and modify for your portfolio.
-
----
-
-**Built with ❤️ for professional video editors**
+Then add a line to `work.js`. It lands in the short-form or long-form section depending on `tall`.
