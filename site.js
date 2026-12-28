@@ -158,14 +158,19 @@ function loop(P, cx, cy, rx, ry, from, turns) {
 function route() {
   const W = page.clientWidth, P = [], small = W < 900;
   const h1 = box(document.querySelector('h1')), pill = box($('pill')), l2 = box($('l2')), work = box($('work'));
-  P.push([h1.x + 4, h1.y - 26], [h1.x + pill.x * .3, h1.y - 20]);
-  loop(P, pill.cx, pill.cy, pill.w / 2 + (small ? 10 : 24), pill.h / 2 + (small ? 8 : 16), 250, 1.36);
-  if (W - l2.r > 160) {
+  if (small) {
+    /* On phones the headline fills the width, so the line keeps to the edge and CSS rings the clip */
+    P.push([W * .62, h1.y - 16], [W - 26, h1.y + 6], [W - 10, pill.cy]);
+  } else {
+    P.push([h1.x + 4, h1.y - 26], [h1.x + pill.x * .3, h1.y - 20]);
+    loop(P, pill.cx, pill.cy, pill.w / 2 + 24, pill.h / 2 + 16, 250, 1.36);
+  }
+  if (!small && W - l2.r > 160) {
     loop(P, l2.r + 110, l2.cy, 44, 28, -90, 1.2);
     P.push([l2.r + 190, l2.b + 60]);
   }
   const cue = box($('go')), form = box($('brief'));
-  if (small) P.push([W - 24, h1.b + 40], [W - 10, work.y - 30], [W * .95, work.y + 40]);
+  if (small) P.push([W - 8, h1.b + 40], [W - 10, work.y - 30], [W * .95, work.y + 40]);
   else P.push([cue.x - 28, cue.y - 40], [cue.x - 28, work.y - 24], [W * .93, work.y + 90]);
   const w2 = box($('w2')), reelb = box(reel), srv = box($('services')), lng = box($('long'));
   if (small) P.push([W - 8, w2.b], [W - 8, reelb.b], [W - 8, lng.b], [W - 8, srv.y + 40]);
@@ -226,8 +231,8 @@ function route() {
   /* How far the line has gone by the time it reaches each height */
   reach = [];
   let low = -1;
-  for (let i = 0; i <= 600; i++) {
-    const l = total * i / 600, y = slices[0].path.getPointAtLength(l).y;
+  for (let i = 0; i <= 300; i++) {
+    const l = total * i / 300, y = slices[0].path.getPointAtLength(l).y;
     if (y > low) low = y;
     reach.push(low);
   }
@@ -239,8 +244,8 @@ function aim() {
   const y = scrollY + innerHeight * (scrollY < 40 ? .62 : .72);
   const end = scrollY + innerHeight > document.documentElement.scrollHeight - 80;
   let i = reach.findIndex(r => r > y);
-  if (i < 0 || end) i = 600;
-  target = calm ? total : total * i / 600;
+  if (i < 0 || end) i = 300;
+  target = calm ? total : total * i / 300;
   move();
 }
 /* Only the sections on screen are redrawn */

@@ -247,9 +247,9 @@ textarea::placeholder { color: #595959; }
   .js .long li.in, .js .deal li.in, .js .side li.in, .js .process li.in { opacity: 1; transform: none; }
   /* Opening row: words, then the button, then the arrow */
   .js #foot i, .js #foot .go > * { opacity: 0; }
-  .js #foot.in i { animation: word .55s cubic-bezier(.16, 1, .3, 1) calc(.65s + var(--i) * 75ms) both; }
-  .js #foot.in .btn { animation: spring .7s cubic-bezier(.34, 1.56, .64, 1) 1.45s both, ring 1.1s ease-out 2.3s 2; }
-  .js #foot.in .round { animation: spring .7s cubic-bezier(.34, 1.56, .64, 1) 1.6s both; }
+  .js #foot.in i { animation: word .55s cubic-bezier(.16, 1, .3, 1) calc(.15s + var(--i) * 45ms) both; }
+  .js #foot.in .btn { animation: spring .7s cubic-bezier(.34, 1.56, .64, 1) .3s both, ring 1.1s ease-out 1.2s 2; }
+  .js #foot.in .round { animation: spring .7s cubic-bezier(.34, 1.56, .64, 1) .45s both; }
   #foot .round path { animation: drop 2.8s cubic-bezier(.6, 0, .3, 1) 2.6s infinite; }
   .run img, .big, .hero { will-change: transform; }
 }
@@ -298,7 +298,9 @@ dialog[open] { display: grid; place-items: center; }
 }
 @media (max-width: 899px) {
   .fan { --dx: 190px; }
-  .badge { display: none; }
+  .top { flex-wrap: wrap; height: auto; padding-top: 14px; }
+  .badge { order: 3; flex-basis: 100%; margin: 6px 0 0; font-size: .95rem; }
+  .pill { outline: 2.5px solid var(--lime); outline-offset: 5px; }
   .offer .wrap { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .promise ul { grid-template-columns: minmax(0, 1fr); gap: 34px; }
   .promise .deal { padding-top: 40px; }
@@ -320,10 +322,9 @@ dialog[open] { display: grid; place-items: center; }
 @media (max-width: 640px) {
   body { font-size: 16px; }
   .wrap { width: calc(100% - 32px); }
-  .top { height: 68px; }
   .top nav { gap: 18px; }
   .top nav a:nth-child(3) { display: none; }
-  .hero-in { gap: 56px; padding-block: 56px 56px; }
+  .hero-in { gap: 56px; padding-block: 40px 56px; }
   h1 { font-size: 18vw; line-height: .92; }
   h1 .ln { display: inline; white-space: normal; }
   .pill { width: 1.75em; }
