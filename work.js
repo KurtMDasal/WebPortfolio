@@ -32,11 +32,11 @@ const WORK = [
 // job    what you made for them
 // stars  the rating they gave, 1 to 5
 const REVIEWS = [
-  { quote: 'Working with Kurt has been an absolute game-changer for my YouTube channel. He just gets it.', name: 'YouTube channel owner', job: 'Shorts', stars: 5 },
+  { quote: 'Working with Kurt has been an absolute game-changer for my YouTube channel. He just gets it.', name: 'Cy', job: 'YouTube channel owner', stars: 5 },
   { quote: 'Great editing and communication!', name: 'Alberta D.', job: 'Short-form comedy skits', stars: 5 },
-  { quote: 'Kurt is the most professional video editor you will find.', name: 'Repeat client', job: 'Hired me four times', stars: 5 },
+  { quote: 'Kurt is the most professional video editor you will find.', name: 'Francesco Coni', job: 'Hired me four times', stars: 5 },
   { big: '4.7 out of 5', name: '35 client ratings', job: 'My average so far' },
-  { quote: 'Kurt did an exceptional job on my project, delivering outstanding results that exceeded my expectations.', name: 'YouTube client', job: 'Long-form video', stars: 5 },
-  { quote: 'Top tier and always on time daily.', name: 'YouTube client', job: 'Recap videos', stars: 5 },
+  { quote: 'Kurt did an exceptional job on my project, delivering outstanding results that exceeded my expectations.', name: 'Alvinson Tio', job: 'Long-form YouTube video', stars: 5 },
+  { quote: 'Top tier and always on time daily.', name: 'Daemone Taylor', job: 'YouTube recap videos', stars: 5 },
   { quote: 'His creativity and humor have elevated our projects.', name: 'YouTube client', job: 'Shorts', stars: 5 },
 ];
