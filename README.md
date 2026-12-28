@@ -12,7 +12,11 @@ Static site, no build step. Hosted on Vercel.
 - `assets/poster`: still image for each video
 - `assets/montage.mp4`: silent loop in the headline and the footer name
 
+The `<li class="pre">` lines in `index.html` are a text copy of `work.js` for search and AI crawlers. When you change a project or review, change its line there too.
+
 Client reviews and your rating are in `REVIEWS` at the bottom of `work.js`. The job count and success score are in the `promise` section of `index.html`.
+
+To see where clients come from, share links like `https://kurtdasal.com/?utm_source=instagram`. The label arrives as `came_from` in the form email.
 
 The starter batch price is in the `offer` section of `index.html`, and again in the `batch` lines of `site.js`. Change both.
 

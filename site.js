@@ -9,6 +9,8 @@ const el = (tag, cls, text) => {
   return e;
 };
 
+document.querySelectorAll('.pre').forEach(e => e.remove());
+
 /* Work carousel ---------------------------------------------- */
 const reel = $('reel');
 const cards = WORK.filter(w => w.tall).map(w => {
@@ -17,6 +19,7 @@ const cards = WORK.filter(w => w.tall).map(w => {
   b.type = 'button';
   b.setAttribute('aria-label', `Play ${w.title}, ${clock(w.secs)}`);
   const img = el('img');
+  img.fetchPriority = 'low';
   img.src = `assets/poster/${w.id}.webp`;
   img.alt = '';
   const v = el('video');
@@ -106,13 +109,16 @@ for (const f of filters) f.onclick = () => {
 const loops = [...document.querySelectorAll('.montage, .long video, .reel video')];
 const seen = new Set();
 let paused = calm || !!navigator.connection?.saveData;
+/* Text, font and pictures come first. Videos wait until the page has loaded */
+let loaded = document.readyState === 'complete';
+if (!loaded) addEventListener('load', () => { loaded = true; sync(); }, { once: true });
 function sync() {
   $('toggle').textContent = paused ? 'Play motion' : 'Pause motion';
   $('page').classList.toggle('still', paused);
   for (const v of loops) {
     /* In the carousel only the middle clip plays, which keeps scrolling light */
     const wanted = !v.closest('.reel') || v === current.v;
-    if (!paused && wanted && seen.has(v) && !$('player').open) {
+    if (loaded && !paused && wanted && seen.has(v) && !$('player').open) {
       if (!v.src) v.src = v.dataset.src;
       v.play().catch(() => {});
     } else v.pause();
@@ -139,6 +145,8 @@ const slices = [...page.querySelectorAll('[data-ink]')].map(sec => {
   return { sec, path, top: 0, end: 0 };
 });
 const marks = [...document.querySelectorAll('.work .hot, .promise .hot')].map(el => ({ el, y: 0 }));
+const shorts3 = [...document.querySelectorAll('.month b')].slice(1);
+let cardsY = 0;
 let total = 0, reach = [], drawn = 0, target = 0;
 
 function box(e) {
@@ -181,7 +189,7 @@ function route() {
     loop(P, Math.max(W * .72, g2.r + 80), g2.cy - 20, 52, 32, -40, 1.35);
     P.push([W * .5, wide.y + 10], [W * .5, wide.cy], [W * .5, wide.b - 6]);
     const pr = box($('promise')), two = box(document.querySelectorAll('.deal li')[1]), fan = box($('fan')), pf = box($('proof')), of = box($('offer'));
-    P.push([W * .62, pr.y - 30], [W * .9, pf.y + 10], [W * .93, fan.y + 60], [W * .84, fan.b - 40], [W * .5, fan.b + 34], [two.x - 34, two.y + 10], [two.x - 34, pr.b - 60], [W * .47, of.y + 90], [W * .47, of.b - 70], [W * .4, srv.y + 14]);
+    P.push([W * .62, pr.y - 30], [W * .9, pf.y + 10], [W * .93, fan.y + 60], [W * .84, fan.b - 40], [W * .5, fan.b + 34], [two.x - 34, two.y + 10], [two.x - 34, pr.b - 60], [W * .25, of.y + 34], [W * .06, of.y + 58], [18, of.y + 130], [18, of.cy], [18, of.b - 110], [W * .1, of.b - 34], [W * .3, srv.y + 14]);
   }
   const o = box($('oval')), prc = box($('process'));
   const items = document.querySelectorAll('.process li');
@@ -193,7 +201,7 @@ function route() {
   else {
     const s = document.querySelectorAll('.side li');
     P.push([W - 8, box(s[0]).y - 70], [W * .5, box(s[0]).y - 24]);
-    for (const li of s) { const b = box(li); P.push([b.x - 20, b.y + 16]); }
+    for (const li of s) { const b = box(li); P.push([b.x - 26, b.y + 16]); }
   }
   P.push(small ? [6, prc.y + 60] : [W * .5, prc.y + 60]);
   if (small) P.push([6, box(items[0]).y - 40]);
@@ -227,6 +235,7 @@ function route() {
     s.path.setAttribute('transform', `translate(0 ${-b.y})`);
   }
   for (const m of marks) m.y = box(m.el).y;
+  cardsY = box($('month')).y;
   total = slices[0].path.getTotalLength();
   /* How far the line has gone by the time it reaches each height */
   reach = [];
@@ -263,6 +272,9 @@ function move() {
     const start = Math.min(innerHeight * .78, m.y - 60), at = m.y - scrollY;
     m.el.style.setProperty('--mark', clamp((start - at) / (innerHeight * .34)).toFixed(4));
   }
+  /* Three shorts: the second card fills, then the third */
+  const on = (innerHeight * .64 - (cardsY - scrollY)) / (innerHeight * .22);
+  shorts3.forEach((c, i) => c.style.setProperty('--fill', clamp(on - i).toFixed(4)));
   const y = scrollY, vh = innerHeight, [h, w, , , , , p, c] = slices;
   if (y < h.end) {
     /* The hero drifts back while the work slides over it */
@@ -304,7 +316,8 @@ line.replaceChildren(...line.textContent.trim().split(/\s+/).flatMap((w, i) => {
 const arrive = new IntersectionObserver(es => {
   for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); arrive.unobserve(e.target); }
 }, { rootMargin: '0px 0px -14% 0px' });
-document.querySelectorAll('#page h1, #page h2, #foot, .long li, .deal li, .side li, .process li').forEach(e => arrive.observe(e));
+document.querySelectorAll('.month b').forEach((e, i) => e.style.setProperty('--i', i));
+document.querySelectorAll('#page h1, #page h2, #foot, #month, .long li, .deal li, .side li, .process li').forEach(e => arrive.observe(e));
 
 let wide = 0;
 const layout = () => {
@@ -383,6 +396,20 @@ function write() {
 brief.addEventListener('input', write);
 write();
 
+/* Where this visitor came from, for your inbox only: ?utm_source=instagram on the link,
+   or else the site they clicked from. Nothing is stored and no cookies are set. */
+function cameFrom() {
+  const q = new URLSearchParams(location.search);
+  const tag = k => (q.get(k) || '').replace(/[^\w .-]/g, '').trim().slice(0, 60);
+  const src = tag('utm_source'), camp = tag('utm_campaign');
+  if (src) return src[0].toUpperCase() + src.slice(1) + (camp ? ` (${camp})` : '');
+  try {
+    const host = new URL(document.referrer).hostname.replace(/^www\./, '');
+    if (host && host !== location.hostname.replace(/^www\./, '')) return host;
+  } catch {}
+  return 'Direct or unknown';
+}
+
 /* Sends straight to your inbox. FORM_KEY is in work.js */
 const result = $('result'), send = $('mail');
 const say = (text, bad) => { result.textContent = text; result.classList.toggle('bad', !!bad); };
@@ -409,6 +436,7 @@ brief.onsubmit = async e => {
         type: picked('kind') || '',
         timing: picked('when') || '',
         message: about.value.trim() || '(no details)',
+        came_from: cameFrom(),
         botcheck: $('trap').checked,
       }),
     });
@@ -525,9 +553,11 @@ fanWatch.observe(fan);
 lay();
 
 /* The starter batch fills in the form too */
-$('batch').addEventListener('click', () => {
+for (const [id, text] of [
+  ['batch', "I'd like to start with the first short for $60. If I'm happy, I'll get the other two ($165 for all 3). "],
+]) $(id).addEventListener('click', () => {
   $('k1').checked = true;
-  if (!about.value.trim() || about.value === filled) about.value = filled = "I'd like the starter batch: 3 shorts for $165. ";
+  if (!about.value.trim() || about.value === filled) about.value = filled = text;
   write();
 });
 
